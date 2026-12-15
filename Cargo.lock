@@ -2582,6 +2582,7 @@ name = "nx"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "futures",
  "hashbrown 0.14.5",
  "indexmap",
  "napi",
@@ -2589,12 +2590,12 @@ dependencies = [
  "napi-derive",
  "nix 0.30.1",
  "nx_core",
- "rand 0.9.5",
  "serde",
  "serde_json",
  "static_vcruntime",
  "strum 0.28.0",
  "tikv-jemallocator",
+ "tokio",
  "winres",
 ]
 
@@ -2651,8 +2652,6 @@ dependencies = [
  "libc",
  "machine-uid",
  "mio",
- "napi",
- "napi-derive",
  "nix 0.30.1",
  "nom 7.1.3",
  "notify",
