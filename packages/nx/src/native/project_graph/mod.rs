@@ -7,6 +7,8 @@ pub mod core_plugins;
 #[cfg(not(target_arch = "wasm32"))]
 mod dependency;
 #[cfg(not(target_arch = "wasm32"))]
+pub mod engine;
+#[cfg(not(target_arch = "wasm32"))]
 mod external_node;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod file_map;
