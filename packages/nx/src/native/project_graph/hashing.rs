@@ -2,7 +2,6 @@ use crate::tasks::types::Task;
 use crate::types::JsInputs;
 use std::collections::HashMap;
 
-#[napi(object)]
 pub struct ExternalNode {
     /// The ecosystem the node belongs to, `npm` for a package the JS lock-file
     /// parsers found. Optional because a plugin may leave it unset.
@@ -12,13 +11,9 @@ pub struct ExternalNode {
     pub hash: Option<String>,
 }
 
-#[napi(object)]
 #[derive(Default)]
 pub struct Target {
     pub executor: Option<String>,
-    #[napi(
-        ts_type = "Array<InputsInput | string | FileSetInput | RuntimeInput | EnvironmentInput | ExternalDependenciesInput | DepsOutputsInput | WorkingDirectoryInput | JsonInput>"
-    )]
     pub inputs: Option<Vec<JsInputs>>,
     pub outputs: Option<Vec<String>>,
     pub options: Option<String>,
@@ -36,13 +31,9 @@ pub struct Target {
     pub non_atomized_target: Option<String>,
 }
 
-#[napi(object)]
 #[derive(Default)]
 pub struct Project {
     pub root: String,
-    #[napi(
-        ts_type = "Record<string, Array<InputsInput | string | FileSetInput | RuntimeInput | EnvironmentInput | ExternalDependenciesInput | DepsOutputsInput | WorkingDirectoryInput | JsonInput>>"
-    )]
     pub named_inputs: Option<HashMap<String, Vec<JsInputs>>>,
     pub tags: Option<Vec<String>>,
     pub targets: HashMap<String, Target>,
@@ -50,7 +41,6 @@ pub struct Project {
     pub target_groups: Option<Vec<Vec<String>>>,
 }
 
-#[napi(object)]
 #[derive(Default)]
 pub struct HashingProjectGraph {
     pub nodes: HashMap<String, Project>,

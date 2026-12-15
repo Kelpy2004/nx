@@ -8,6 +8,7 @@ pub mod batch_graph;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod details;
 #[cfg(not(target_arch = "wasm32"))]
+mod napi_compat;
 pub(crate) mod executor_options;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod graph;
@@ -25,3 +26,8 @@ pub mod task_history;
 pub mod task_invocation_tracker;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod task_status;
+
+pub use crate::types::{
+    DepsOutputsInput, EnvironmentInput, ExternalDependenciesInput, FileData, FileSetInput,
+    InputsInput, JsonInput, NxJson, RuntimeInput, SharedStr, SharedStrMap, WorkingDirectoryInput,
+};

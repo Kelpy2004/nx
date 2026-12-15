@@ -18,7 +18,6 @@ pub mod hashing;
 mod project_graph;
 #[cfg(not(target_arch = "wasm32"))]
 mod project_node;
-pub mod transfer_project_graph;
 pub mod utils;
 
 #[cfg(not(target_arch = "wasm32"))]
