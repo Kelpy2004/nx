@@ -556,7 +556,7 @@ mod tests {
         use crate::project_graph::hashing::{HashingProjectGraph, Project, Target};
         use crate::tasks::hashing::hash_planner::HashPlanner;
         use crate::types::{DepsOutputsInput, NxJson};
-        use napi::bindgen_prelude::{Either9, External};
+        use napi::bindgen_prelude::Either9;
 
         let target = |reads_outputs: bool| Target {
             executor: None,
@@ -599,13 +599,7 @@ mod tests {
                 tasks: indexmap::IndexMap::from([(app.id.clone(), app), (ui.id.clone(), ui)]),
             }
         };
-        let planner = HashPlanner::new(
-            NxJson {
-                named_inputs: None,
-                max_cache_size: None,
-            },
-            &External::new(Arc::new(graph)),
-        );
+        let planner = HashPlanner::new(NxJson { named_inputs: None, max_cache_size: None }, &Arc::new(graph));
         let plans = planner
             .get_plans_internal(vec!["app:build", "ui:build"], &graph_of_tasks(), None, &[])
             .unwrap();
