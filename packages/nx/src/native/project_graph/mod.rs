@@ -1,3 +1,4 @@
+pub mod assemble;
 #[cfg(not(target_arch = "wasm32"))]
 mod dependency;
 #[cfg(not(target_arch = "wasm32"))]
