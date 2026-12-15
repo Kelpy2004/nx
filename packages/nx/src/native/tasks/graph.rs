@@ -6,7 +6,7 @@ use petgraph::Direction::{Incoming, Outgoing};
 use petgraph::graph::DiGraph;
 use petgraph::visit::EdgeRef;
 
-use crate::native::tasks::types::{Task, TaskGraph, TaskGraphEdge, UltracacheMode};
+use crate::tasks::types::{Task, TaskGraph, TaskGraphEdge, UltracacheMode};
 
 pub type TaskIdx = petgraph::graph::NodeIndex;
 

@@ -1,5 +1,5 @@
-use crate::native::tasks::types::Task;
-use crate::native::types::JsInputs;
+use crate::tasks::types::Task;
+use crate::types::JsInputs;
 use std::collections::HashMap;
 
 #[napi(object)]
