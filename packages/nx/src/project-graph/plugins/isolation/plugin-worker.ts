@@ -21,6 +21,7 @@ import {
   type EnvReads,
   recordEnvReads,
 } from './env-reads';
+import { setIoTimeout } from './io-timeout';
 import { consumeMessage, isPluginWorkerMessage } from './messaging';
 import { setPluginWorkerHostSocket } from './worker-streaming';
 
@@ -474,19 +475,10 @@ function setErrorTimeout(
   if (environment.NX_PLUGIN_NO_TIMEOUTS === 'true') {
     return;
   }
-  let cleared = false;
-  const timeout = setTimeout(() => {
-    if (!cleared) {
-      console.error(errorMessage);
-      process.exit(1);
-    }
-  }, timeoutMs).unref();
-  return {
-    clear: () => {
-      cleared = true;
-      clearTimeout(timeout);
-    },
-  };
+  return setIoTimeout(timeoutMs, () => {
+    console.error(errorMessage);
+    process.exit(1);
+  });
 }
 
 const cleanup = () => {
