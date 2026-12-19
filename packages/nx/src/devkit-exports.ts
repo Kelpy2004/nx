@@ -15,20 +15,12 @@ export type {
  * @category Workspace
  */
 export type {
-  AsyncIteratorExecutor,
-  CustomHasher,
-  Executor,
-  ExecutorContext,
-  ExecutorsJson,
   Generator,
   GeneratorCallback,
   GeneratorsJson,
-  HasherContext,
   Migration,
   MigrationReturnObject,
   MigrationsJson,
-  PromiseExecutor,
-  TaskGraphExecutor,
 } from './config/misc-interfaces';
 
 export { workspaceLayout } from './config/configuration';
@@ -37,58 +29,13 @@ export type {
   NxPlugin,
   NxPluginV2,
   Optional,
-  PostTasksExecution,
-  PostTasksExecutionContext,
-  PreTasksExecution,
-  PreTasksExecutionContext,
 } from './project-graph/plugins/public-api';
-
-/**
- * @category Tasks
- */
-export type { Task, TaskGraph, TaskGraphEdge } from './config/task-graph';
-
-/**
- * @category Tasks
- */
-export type { TaskResult, TaskResults } from './tasks-runner/life-cycle';
-
-/**
- * @category Commands
- */
-export type { Target } from './command-line/run/run';
-/**
- * @category Commands
- */
-export { runExecutor } from './command-line/run/run';
-
-/**
- * @category Utils
- */
-export { getOutputsForTargetAndConfiguration } from './tasks-runner/utils';
-
-/**
- * @category Utils
- */
-export {
-  defaultTasksRunner,
-  DefaultTasksRunnerOptions,
-  RemoteCache,
-} from './tasks-runner/default-tasks-runner';
-export { Hash, Hasher, TaskHasher } from './hasher/task-hasher';
-
-/**
- * @category Utils
- */
-export {
-  getReadyUrl,
-  emitReadySignal,
-} from './tasks-runner/readiness/ready-signal';
 
 export * from './devkit-exports/create-dependencies';
 export * from './devkit-exports/create-metadata';
 export * from './devkit-exports/create-nodes';
 export * from './devkit-exports/dependencies';
+export * from './devkit-exports/executors';
 export * from './devkit-exports/hash';
 export * from './devkit-exports/json';
 export * from './devkit-exports/logger';
@@ -98,4 +45,5 @@ export * from './devkit-exports/path';
 export * from './devkit-exports/project-configuration';
 export * from './devkit-exports/project-graph';
 export * from './devkit-exports/strings';
+export * from './devkit-exports/tasks';
 export * from './devkit-exports/tree';

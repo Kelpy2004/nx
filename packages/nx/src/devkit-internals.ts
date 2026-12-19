@@ -18,11 +18,6 @@
  * See packages/devkit/CLAUDE.md.
  */
 export { createTempNpmDirectory } from './utils/package-manager';
-export {
-  getExecutorInformation,
-  parseExecutor,
-} from './command-line/run/executor-utils';
-export { calculateDefaultProjectName } from './config/calculate-default-project-name';
 export { retrieveProjectConfigurationsWithAngularProjects } from './project-graph/utils/retrieve-workspace-files';
 export {
   findMatchingTargetNames,
@@ -34,7 +29,6 @@ export {
   readTargetDefaultsForTarget,
   resolveApplicableTargetDefaults,
 } from './project-graph/utils/project-configuration/target-defaults';
-export { splitTarget } from './utils/split-target';
 export {
   selectPrompt,
   multiselectPrompt,
@@ -42,11 +36,6 @@ export {
   confirmationPrompt,
   type Choice as PromptChoice,
 } from './utils/prompt-helpers';
-export {
-  combineOptionsForExecutor,
-  validateOptsAgainstSchema,
-} from './utils/params';
-export { splitByColons } from './utils/split-target';
 export { retrieveProjectConfigurations } from './project-graph/utils/retrieve-workspace-files';
 export { LoadedNxPlugin } from './project-graph/plugins/loaded-nx-plugin';
 export * from './project-graph/error-types';
@@ -81,7 +70,6 @@ export {
 } from './hasher/check-task-files';
 
 // Exposed for first-party plugins in this repo (imported via @nx/devkit/internal).
-export { default as runCommandsExecutor } from './executors/run-commands/run-commands.impl';
 // NOTE: distinct from @nx/devkit's TaskResult (tasks-runner/life-cycle) —
 // this is the batch-executor result shape.
 export type { TaskResult } from './config/misc-interfaces';
@@ -107,12 +95,6 @@ export {
 export type { UnregisterCallback } from './daemon/client/daemon-client';
 export type { ChangedFile } from './daemon/message-types/messages';
 export { daemonClient } from './daemon/client';
-export type { RunCommandsOptions } from './executors/run-commands/run-commands.impl';
-export {
-  LARGE_BUFFER,
-  interpolateArgsIntoCommand,
-  normalizeArgs as normalizeRunCommandsArgs,
-} from './executors/run-commands/run-commands.impl';
 export { getRelativeProjectJsonSchemaPath } from './generators/utils/project-configuration';
 export { filterUsingGlobPatterns, getTargetInputs } from './hasher/task-hasher';
 export { FileLock, matchPluginFiles, unmatchedProjectPatterns } from './native';
@@ -232,6 +214,7 @@ export * from './devkit-internals/child-process';
 export * from './devkit-internals/create-nodes';
 export * from './devkit-internals/dependencies';
 export * from './devkit-internals/environment';
+export * from './devkit-internals/executors';
 export * from './devkit-internals/file-map';
 export * from './devkit-internals/formatters';
 export * from './devkit-internals/git';
@@ -252,7 +235,9 @@ export * from './devkit-internals/project-configuration';
 export * from './devkit-internals/project-matching';
 export * from './devkit-internals/project-roots';
 export * from './devkit-internals/run-commands';
+export * from './devkit-internals/run-commands-executor';
 export * from './devkit-internals/shebang';
+export * from './devkit-internals/split-target';
 export * from './devkit-internals/sync';
 export * from './devkit-internals/target-project-locator';
 export * from './devkit-internals/task-env';
