@@ -18,11 +18,7 @@
  * See packages/devkit/CLAUDE.md.
  */
 export { createTempNpmDirectory } from './utils/package-manager';
-export { retrieveProjectConfigurationsWithAngularProjects } from './project-graph/utils/retrieve-workspace-files';
-export {
-  findMatchingTargetNames,
-  readProjectConfigurationsFromRootMap,
-} from './project-graph/utils/project-configuration/project-nodes-manager';
+export { findMatchingTargetNames } from './project-graph/utils/project-configuration/project-nodes-manager';
 export { findMatchingConfigFiles } from './project-graph/utils/project-configuration-utils';
 export {
   createTargetDefaultsResults,
@@ -36,7 +32,6 @@ export {
   confirmationPrompt,
   type Choice as PromptChoice,
 } from './utils/prompt-helpers';
-export { retrieveProjectConfigurations } from './project-graph/utils/retrieve-workspace-files';
 export { LoadedNxPlugin } from './project-graph/plugins/loaded-nx-plugin';
 export * from './project-graph/error-types';
 export { interpolate } from './tasks-runner/utils';
@@ -244,3 +239,4 @@ export * from './devkit-internals/task-env';
 export * from './devkit-internals/tree';
 export * from './devkit-internals/typescript';
 export * from './devkit-internals/workspace-context';
+export * from './devkit-internals/workspace-files';

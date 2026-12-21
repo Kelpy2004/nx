@@ -9,6 +9,8 @@ export type {
   CreateNodesResult,
   CreateNodes,
   CreateNodesV2,
+  NxPlugin,
+  NxPluginV2,
 } from '../project-graph/plugins/public-api';
 
 export { AggregateCreateNodesError } from '../project-graph/error-types';

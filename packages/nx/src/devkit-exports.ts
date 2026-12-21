@@ -11,31 +11,14 @@ export type {
   WorkspaceJsonConfiguration,
 } from './config/workspace-json-project-json';
 
-/**
- * @category Workspace
- */
-export type {
-  Generator,
-  GeneratorCallback,
-  GeneratorsJson,
-  Migration,
-  MigrationReturnObject,
-  MigrationsJson,
-} from './config/misc-interfaces';
-
-export { workspaceLayout } from './config/configuration';
-
-export type {
-  NxPlugin,
-  NxPluginV2,
-  Optional,
-} from './project-graph/plugins/public-api';
+export type { Optional } from './project-graph/plugins/public-api';
 
 export * from './devkit-exports/create-dependencies';
 export * from './devkit-exports/create-metadata';
 export * from './devkit-exports/create-nodes';
 export * from './devkit-exports/dependencies';
 export * from './devkit-exports/executors';
+export * from './devkit-exports/generators';
 export * from './devkit-exports/hash';
 export * from './devkit-exports/json';
 export * from './devkit-exports/logger';
