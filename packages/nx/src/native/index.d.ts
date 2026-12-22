@@ -1742,6 +1742,12 @@ export interface SocketDirDetails {
   refusalDetails?: string
 }
 
+/**
+ * Keeps the daemon's log bounded for as long as this process runs. When the
+ * log passes 10 MB, its last 10 MB moves to `<logFile>.old`.
+ */
+export declare function startDaemonLogRotation(logFile: string): void
+
 /** A stored key, which is `null` for a workspace with no identity. */
 export interface StoredRepoKey {
   repoKey?: string

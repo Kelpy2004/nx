@@ -920,6 +920,7 @@ module.exports.resolveNxConsoleSocketPath = nativeBinding.resolveNxConsoleSocket
 module.exports.resolvePluginSocketPath = nativeBinding.resolvePluginSocketPath
 module.exports.restoreTerminal = nativeBinding.restoreTerminal
 module.exports.RunMode = nativeBinding.RunMode
+module.exports.startDaemonLogRotation = nativeBinding.startDaemonLogRotation
 module.exports.SupportedEditor = nativeBinding.SupportedEditor
 module.exports.sweepBatchOutputs = nativeBinding.sweepBatchOutputs
 module.exports.TaskReadiness = nativeBinding.TaskReadiness
