@@ -2601,6 +2601,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "nx-fstrace-shim"
+version = "0.0.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "nx_child_process"
 version = "0.1.0"
 dependencies = [
@@ -2703,26 +2710,6 @@ dependencies = [
  "winapi",
  "wrap-ansi",
  "xxhash-rust",
-]
-
-[[package]]
-name = "nx-fstrace-shim"
-version = "0.0.0"
-dependencies = [
- "libc",
-]
-
-[[package]]
-name = "nx_child_process"
-version = "0.1.0"
-dependencies = [
- "dunce",
- "nix 0.30.1",
- "serde",
- "serde_json",
- "tokio",
- "uuid",
- "winapi",
 ]
 
 [[package]]
