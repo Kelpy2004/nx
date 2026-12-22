@@ -104,6 +104,7 @@ libc = "0.2"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 nx_ipc = { path = "crates/ipc" }
+nx_project_graph = { path = "crates/project_graph" }
 nx_child_process = { path = "crates/child_process" }
 fixedbitset = "0.5.7"
 hickory-resolver = "0.25"

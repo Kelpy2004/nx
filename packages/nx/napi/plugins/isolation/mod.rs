@@ -10,7 +10,6 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use error::IsolatedPluginClientErrorCode;
-use nx_core::config::nx_json::PluginConfiguration;
 use nx_core::daemon::messages::EmitLogLevel;
 use nx_core::plugins::isolation::client::{
     IsolatedPluginClient, IsolatedPluginClientHooks, LogHandler, OutputHandler, OutputStream,
@@ -27,10 +26,11 @@ use nx_core::plugins::public_api::{
     CreateDependenciesContext, CreateMetadataContext, CreateNodesContext, PreTasksExecutionContext,
     ProjectsMetadata, RawProjectGraphDependency,
 };
-use nx_core::project_graph::ProjectGraph;
 use nx_core::utils::socket_path::PluginSocketDir;
 use nx_ipc::relayed::Relayed;
 use nx_ipc::value::DaemonValue;
+use nx_project_graph::ProjectGraph;
+use nx_project_graph::config::nx_json::PluginConfiguration;
 
 use crate::ipc::js::Js;
 

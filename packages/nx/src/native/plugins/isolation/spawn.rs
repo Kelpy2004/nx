@@ -8,9 +8,9 @@ use super::client::{
     NO_TIMEOUT,
 };
 use super::launcher::{IsolatedPluginLauncher, SocketPathSource};
-use crate::config::nx_json::PluginConfiguration;
 use nx_ipc::framing::max_message_size;
 use nx_ipc::relayed::Relayed;
+use nx_project_graph::config::nx_json::PluginConfiguration;
 
 // Long enough to bridge two hook calls of one command, such as resolving a
 // local plugin and then building the graph.

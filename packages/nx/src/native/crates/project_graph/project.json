@@ -1,0 +1,7 @@
+{
+  "name": "nx_project_graph",
+  "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "test-native": {}
+  }
+}

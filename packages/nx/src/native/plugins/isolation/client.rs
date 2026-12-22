@@ -35,18 +35,18 @@ use super::messages::{
 use super::shutdown::ShutdownTimer;
 use super::turns::{Turn, Turns};
 use super::worker::{Answer, LiveWorker, Reply, Worker, WorkerSlot, lock};
-use crate::config::nx_json::PluginConfiguration;
 pub use crate::daemon::client::LogHandler;
 use crate::plugins::public_api::{
     CreateDependenciesContext, CreateMetadataContext, CreateNodesContext, PreTasksExecutionContext,
     ProjectsMetadata, RawProjectGraphDependency,
 };
-use crate::project_graph::ProjectGraph;
 use nx_ipc::connection::{Connection, DialError};
 use nx_ipc::framing::{FrameError, deserialize, read_frame};
 use nx_ipc::message_pack;
 use nx_ipc::relayed::Relayed;
 use nx_ipc::value::DaemonValue;
+use nx_project_graph::ProjectGraph;
+use nx_project_graph::config::nx_json::PluginConfiguration;
 
 const TIMEOUT_MINUTES: u64 = 10;
 pub const MESSAGE_TIMEOUT: Duration = Duration::from_secs(60 * TIMEOUT_MINUTES);
