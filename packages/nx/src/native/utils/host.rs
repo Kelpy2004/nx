@@ -7,6 +7,8 @@ use std::path::PathBuf;
 static PROCESS_ID: std::sync::OnceLock<u32> = std::sync::OnceLock::new();
 #[cfg(target_arch = "wasm32")]
 static TEMP_DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+#[cfg(target_arch = "wasm32")]
+static HOME_DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
 
 #[cfg(target_arch = "wasm32")]
 #[napi(module_exports)]
@@ -26,10 +28,12 @@ fn read_host(env: &napi::Env) -> napi::Result<()> {
     let _ = PROCESS_ID.set(process.get_named_property("pid")?);
     let get_builtin_module: Function<&str, Object> =
         process.get_named_property("getBuiltinModule")?;
-    let tmpdir: Function<(), String> = get_builtin_module
-        .call("os")?
-        .get_named_property("tmpdir")?;
+    let os = get_builtin_module.call("os")?;
+    let tmpdir: Function<(), String> = os.get_named_property("tmpdir")?;
     let _ = TEMP_DIR.set(PathBuf::from(tmpdir.call(())?));
+    // Throws for a user with no home directory, so it goes last.
+    let homedir: Function<(), String> = os.get_named_property("homedir")?;
+    let _ = HOME_DIR.set(PathBuf::from(homedir.call(())?));
     Ok(())
 }
 
@@ -59,4 +63,10 @@ pub fn os_temp_dir() -> PathBuf {
             std::env::var_os("TMPDIR").map_or_else(|| PathBuf::from("/tmp"), PathBuf::from)
         })
     }
+}
+
+/// Node's `os.homedir()`, or `None` when it reported none.
+#[cfg(target_arch = "wasm32")]
+pub fn home_dir() -> Option<PathBuf> {
+    HOME_DIR.get().cloned()
 }
