@@ -468,7 +468,7 @@ async function loadDefaultNxPlugins(
   const results = await loadPlugins(plugins, (plugin) =>
     isIsolatedDefaultPlugin(plugin)
       ? loadingMethod(plugin, root)
-      : loadNxPluginInProcess(plugin, root)
+      : loadNxPlugin(plugin, root)
   );
 
   const defaultPluginResults: LoadedNxPlugin[] = [];
@@ -586,7 +586,8 @@ const JS_PLUGIN = join(__dirname, '../../plugins/js');
 /**
  * The js plugin blocks its process while it resolves imports, and keeps caches
  * that only its worker's exit clears. The daemon runs the others in its own
- * process, so they must not change process-wide state.
+ * process without Yarn Berry's bin folders on its PATH, so they must not run
+ * package manager commands or change process-wide state.
  */
 function isIsolatedDefaultPlugin(plugin: PluginConfiguration): boolean {
   return plugin === JS_PLUGIN;
