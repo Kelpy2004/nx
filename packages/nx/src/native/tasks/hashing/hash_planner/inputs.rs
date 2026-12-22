@@ -843,7 +843,13 @@ mod tests {
                     ..Default::default()
                 },
             );
-            let planner = HashPlanner::new(NxJson { named_inputs: None, max_cache_size: None }, &Arc::new(graph));
+            let planner = HashPlanner::new(
+                NxJson {
+                    named_inputs: None,
+                    max_cache_size: None,
+                },
+                &Arc::new(graph),
+            );
             let plans = planner
                 .get_plans_materialized(
                     vec!["c:check"],
@@ -949,7 +955,13 @@ mod tests {
                 "lib".into(),
                 lib_dependencies.iter().map(|dep| dep.to_string()).collect(),
             );
-            let planner = HashPlanner::new(NxJson { named_inputs: None, max_cache_size: None }, &Arc::new(graph));
+            let planner = HashPlanner::new(
+                NxJson {
+                    named_inputs: None,
+                    max_cache_size: None,
+                },
+                &Arc::new(graph),
+            );
             let plans = planner
                 .get_plans_materialized(
                     vec!["app:build"],
@@ -1030,7 +1042,13 @@ mod nested_project_tests {
                 .collect(),
             external_nodes: HashMap::new(),
         };
-        HashPlanner::new(NxJson { named_inputs: None, max_cache_size: None }, &Arc::new(graph))
+        HashPlanner::new(
+            NxJson {
+                named_inputs: None,
+                max_cache_size: None,
+            },
+            &Arc::new(graph),
+        )
     }
 
     fn roots_of(instruction: &HashInstruction) -> Option<Vec<&str>> {

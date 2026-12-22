@@ -710,7 +710,10 @@ mod tests {
             .collect();
         dependencies.insert("npm:external".into(), vec!["npm:external".into()]);
         HashPlanner::new(
-            NxJson { named_inputs: None, max_cache_size: None },
+            NxJson {
+                named_inputs: None,
+                max_cache_size: None,
+            },
             &Arc::new(HashingProjectGraph {
                 nodes,
                 dependencies,
@@ -1051,7 +1054,13 @@ mod tests {
             dependencies,
             external_nodes: HashMap::new(),
         };
-        let planner = HashPlanner::new(NxJson { named_inputs: None, max_cache_size: None }, &Arc::new(graph));
+        let planner = HashPlanner::new(
+            NxJson {
+                named_inputs: None,
+                max_cache_size: None,
+            },
+            &Arc::new(graph),
+        );
         let subtree = planner
             .memoized_dep_subtree(
                 "app",
@@ -1154,7 +1163,13 @@ mod tests {
                 })
                 .collect(),
         };
-        let planner = HashPlanner::new(NxJson { named_inputs: None, max_cache_size: None }, &Arc::new(graph));
+        let planner = HashPlanner::new(
+            NxJson {
+                named_inputs: None,
+                max_cache_size: None,
+            },
+            &Arc::new(graph),
+        );
         let task = Task::new("app", "build");
         let task_graph = TaskGraph {
             roots: vec![task.id.clone()],
@@ -1215,7 +1230,13 @@ mod tests {
                 })
                 .collect(),
         };
-        let planner = HashPlanner::new(NxJson { named_inputs: None, max_cache_size: None }, &Arc::new(graph));
+        let planner = HashPlanner::new(
+            NxJson {
+                named_inputs: None,
+                max_cache_size: None,
+            },
+            &Arc::new(graph),
+        );
         let (a, b) = (Task::new("a", "build"), Task::new("b", "build"));
         let task_graph = TaskGraph {
             roots: vec![a.id.clone(), b.id.clone()],

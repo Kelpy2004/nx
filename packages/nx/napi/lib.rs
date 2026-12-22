@@ -69,6 +69,8 @@ pub mod tasks;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod telemetry;
 #[cfg(not(target_arch = "wasm32"))]
+pub mod terminal;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod tui;
 pub mod types;
 pub mod ultracache;
