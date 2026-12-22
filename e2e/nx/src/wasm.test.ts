@@ -4,6 +4,7 @@ import {
   cleanupProject,
   newProject,
   readFile,
+  readJson,
   removeFile,
   runCLI,
   tmpProjPath,
@@ -13,7 +14,7 @@ import { copyFileSync, mkdtempSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const runOnWasm = (command: string, env: Record<string, string> = {}) =>
+const runOnWasm = (command: string, env: NodeJS.ProcessEnv = {}) =>
   runCLI(command, {
     daemon: false,
     env: { NAPI_RS_FORCE_WASI: 'error', ...env },
@@ -70,6 +71,47 @@ writeFileSync('dist/' + project + '/out.txt', project);`
     runOnWasm('run-many -t build --projects=a,b');
     expect(runs()).toEqual(['a', 'b']);
     checkFilesExist('dist/a/out.txt', 'dist/b/out.txt');
+  });
+
+  it('should run plugins in isolated workers', () => {
+    updateFile(
+      'tools/plugin.js',
+      `const { dirname } = require('path');
+module.exports = {
+  name: 'worker-probe',
+  createNodesV2: [
+    'libs/*/probe.json',
+    (files) =>
+      files.map((file) => [
+        file,
+        {
+          projects: {
+            [dirname(file)]: {
+              name: 'probe',
+              tags: [
+                'worker:' + !!global.NX_PLUGIN_WORKER,
+                'wasm:' + require('nx/src/native').IS_WASM,
+              ],
+            },
+          },
+        },
+      ]),
+  ],
+};`
+    );
+    updateFile('libs/probe/probe.json', '{}');
+    const nxJson = readJson('nx.json');
+    updateFile(
+      'nx.json',
+      JSON.stringify({ ...nxJson, plugins: ['./tools/plugin.js'] })
+    );
+
+    const { tags } = JSON.parse(
+      runOnWasm('show project probe --json', { NX_ISOLATE_PLUGINS: undefined })
+    );
+    updateFile('nx.json', JSON.stringify(nxJson));
+
+    expect(tags).toEqual(['worker:true', 'wasm:true']);
   });
 
   it('should release a task waiting on a ready signal', () => {
