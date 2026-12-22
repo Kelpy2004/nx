@@ -4,12 +4,12 @@
 
 use std::collections::HashMap;
 
-use crate::ipc::value::DaemonValue;
 use crate::project_graph::hashing::{ExternalNode, HashingProjectGraph, Project, Target};
 use crate::types::{
     DepsOutputsInput, EnvironmentInput, ExternalDependenciesInput, FileSetInput, InputsInput,
     JsInputs, JsonInput, RuntimeInput, WorkingDirectoryInput,
 };
+use nx_ipc::value::DaemonValue;
 
 type Result<T> = std::result::Result<T, String>;
 
