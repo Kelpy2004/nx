@@ -1,3 +1,4 @@
+import { isErrorLike } from '../utils/is-error-like';
 import { isErrnoException } from '../utils/is-errno-exception';
 import { readPerfLoggingMode } from '../utils/perf-logging-mode';
 import { selectPrompt } from '../utils/prompt-helpers';
@@ -10,6 +11,7 @@ import {
   TargetDependencies,
 } from '../config/nx-json';
 import { ProjectGraph } from '../config/project-graph';
+import { formatErrorStackAndCause } from '../project-graph/error-types';
 import { Task, TaskGraph } from '../config/task-graph';
 import { TargetDependencyConfig } from '../config/workspace-json-project-json';
 import { daemonClient } from '../daemon/client';
@@ -100,6 +102,7 @@ import { prefetchRemoteCacheOnboardingUrl } from './life-cycles/performance-repo
 import { TaskResultsLifeCycle } from './life-cycles/task-results-life-cycle';
 import { TaskTelemetryLifeCycle } from './life-cycles/task-telemetry-life-cycle';
 import { TaskTimingsLifeCycle } from './life-cycles/task-timings-life-cycle';
+import { guardLifeCycleCallbacks } from './life-cycles/guard-life-cycle-callbacks';
 import { getTuiTerminalSummaryLifeCycle } from './life-cycles/tui-summary-life-cycle';
 import { getReadyDependencies } from './readiness/ready-when';
 import {
@@ -143,7 +146,7 @@ const SYNC_SKIPPED_FIX_MESSAGE_LINES = [
   'Run `nx sync` (no flags) later to sync the workspace.',
 ];
 
-async function getTerminalOutputLifeCycle(
+export async function getTerminalOutputLifeCycle(
   initiatingProject: string | null,
   initiatingTasks: Task[],
   projectNames: string[],
@@ -170,6 +173,32 @@ async function getTerminalOutputLifeCycle(
 
   if (isTuiEnabled()) {
     const interceptedNxCloudLogs: (string | Uint8Array<ArrayBufferLike>)[] = [];
+
+    let firstTuiError: unknown;
+    let tuiErrorCount = 0;
+    const recordTuiError = (error: unknown) => {
+      if (tuiErrorCount++ === 0) {
+        firstTuiError = error;
+      }
+    };
+    const reportTuiErrors = () => {
+      if (tuiErrorCount === 0) {
+        return;
+      }
+      const bodyLines = (
+        isErrorLike(firstTuiError)
+          ? formatErrorStackAndCause(firstTuiError)
+          : String(firstTuiError)
+      ).split('\n');
+      if (tuiErrorCount > 1) {
+        bodyLines.push('', `Later terminal UI errors: ${tuiErrorCount - 1}`);
+      }
+      tuiErrorCount = 0;
+      output.error({
+        title: 'The terminal UI hit an error, so its output may be incomplete',
+        bodyLines,
+      });
+    };
 
     // Resolve where the Nx Cloud client bundle actually loads from so the
     // stack-trace check below matches its frames. It is essentially never
@@ -280,7 +309,9 @@ async function getTerminalOutputLifeCycle(
       });
     }
 
-    const lifeCycles: LifeCycle[] = [tsLifeCycle];
+    const lifeCycles: LifeCycle[] = [
+      guardLifeCycleCallbacks(tsLifeCycle, recordTuiError),
+    ];
     // Only run the TUI if there are tasks to run
     if (tasks.length > 0) {
       const tuiLifeCycle = new AppLifeCycle(
@@ -299,7 +330,12 @@ async function getTerminalOutputLifeCycle(
       appLifeCycle = tuiLifeCycle;
       // The native endCommand renders the perf report in the exit popup; the runner
       // sources the payload and CompositeLifeCycle forwards it here.
-      lifeCycles.unshift(appLifeCycle as unknown as LifeCycle);
+      lifeCycles.unshift(
+        guardLifeCycleCallbacks(
+          appLifeCycle as unknown as LifeCycle,
+          recordTuiError
+        )
+      );
 
       /**
        * Patch stdout.write and stderr.write methods to pass Nx Cloud client logs to the TUI via the lifecycle
@@ -382,6 +418,7 @@ async function getTerminalOutputLifeCycle(
               process.stdout.write('\n');
             }
           }
+          reportTuiErrors();
         },
       });
 
@@ -400,6 +437,7 @@ async function getTerminalOutputLifeCycle(
         console.log = originalConsoleLog;
         console.error = originalConsoleError;
         restoreTerminal();
+        reportTuiErrors();
       },
       printSummary: () => printSummary(),
       renderIsDone,
